@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proposed Centres of Excellence (CoEs) | AARZOOAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+    <div id="header-placeholder"></div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="max-w-3xl mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Section 36 • Applied Research &
+                Innovation Hubs</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">23 Proposed Centres of Excellence (CoEs)
+            </h1>
+            <p class="text-slate-300 mt-4 text-base leading-relaxed">
+                AARZOOAI may develop or partner with specialist Centres of Excellence, domain laboratories and applied
+                research hubs, subject to feasibility, expertise, infrastructure and applicable approvals.
+            </p>
+        </div>
+
+        <!-- Cluster Filter -->
+        <div class="flex flex-wrap gap-2 mb-8" id="coe-filters">
+            <button data-cluster="All"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 cursor-pointer">All
+                Centres (23)</button>
+            <button data-cluster="Frontier Tech"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer">Frontier
+                Tech & Robotics</button>
+            <button data-cluster="Space & Defence"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer">Space
+                & Defence</button>
+            <button data-cluster="Bio & Agri"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer">Agri,
+                Vet & Food</button>
+            <button data-cluster="Health & Bio"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer">Health,
+                Biotech & Sports</button>
+            <button data-cluster="Climate & Earth"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer">Climate,
+                Energy, Water & Earth</button>
+            <button data-cluster="Society & Heritage"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer">Heritage,
+                Edu, Media & Rural</button>
+            <button data-cluster="Economy & Policy"
+                class="coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer">FinTech
+                & Governance</button>
+        </div>
+
+        <div id="coe-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        function renderCoEs(cluster = "All") {
+            const grid = document.getElementById("coe-grid");
+            const list = cluster === "All"
+                ? AARZOOAI_DATA.coes
+                : AARZOOAI_DATA.coes.filter(c => c.cluster === cluster);
+
+            grid.innerHTML = list.map((coe, i) => `
+                                                                                                                                                                            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/60 transition-all flex flex-col justify-between">
+                                                                                                                                                                                      <div>
+                                                                                                                                                                                                  <div class="flex items-center justify-between mb-3">
+                                                                                                                                                                                                                <span class="px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 text-[11px] font-semibold">${coe.cluster}</span>
+                                                                                                                                                                                                                              <span class="text-xs font-mono text-slate-500">CoE-${String(i + 1).padStart(2, "0")}</span>
+                                                                                                                                                                                                                                          </div>
+                                                                                                                                                                                                                                                      <h2 class="text-lg font-bold text-white leading-snug mb-3">${coe.name}</h2>
+                                                                                                                                                                                                                                                                  <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                                                                                                                                                                                                                                                                                Domain laboratory, applied research hub, and industry co-innovation facility subject to infrastructure and statutory approvals.
+                                                                                                                                                                                                                                                                                            </p>
+                                                                                                                                                                                                                                                                                                      </div>
+                                                                                                                                                                                                                                                                                                                <button onclick="openEnquiryModal('CoE Partnership: ${coe.name}')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 text-left cursor-pointer">
+                                                                                                                                                                                                                                                                                                                            Propose Lab / Research Partnership &rarr;
+                                                                                                                                                                                                                                                                                                                                      </button>
+                                                                                                                                                                                                                                                                                                                                              </div>
+                                                                                                                                                                                                                                                                                                                                                    `).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".coe-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".coe-btn").forEach(b => {
+                        b.className = "coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer";
+                    });
+                    btn.className = "coe-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 cursor-pointer";
+                    renderCoEs(btn.dataset.cluster);
+                });
+            });
+            renderCoEs();
+        });
+    </script>
+</body>
+
+</html>

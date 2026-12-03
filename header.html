@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header</title>
+</head>
+
+<body>
+    <header
+        class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <div>
+                        <span
+                            class="text-white font-extrabold tracking-tight text-lg block leading-none">AARZOOAI</span>
+                        <span
+                            class="text-[11px] uppercase tracking-widest text-cyan-400 font-semibold">Multidisciplinary
+                            Ecosystem</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="index.html" data-nav="index.html"
+                        class="nav-link hover:text-cyan-400 transition-colors py-2">Home</a>
+                    <a href="programmes.html" data-nav="programmes.html"
+                        class="nav-link hover:text-cyan-400 transition-colors py-2">34 Disciplines</a>
+                    <a href="interdisciplinary.html" data-nav="interdisciplinary.html"
+                        class="nav-link hover:text-cyan-400 transition-colors py-2">Interdisciplinary</a>
+                    <a href="centres.html" data-nav="centres.html"
+                        class="nav-link hover:text-cyan-400 transition-colors py-2">Centres of Excellence</a>
+                    <a href="roadmap.html" data-nav="roadmap.html"
+                        class="nav-link hover:text-cyan-400 transition-colors py-2">Roadmap & Pathways</a>
+                    <a href="contact.html" data-nav="contact.html"
+                        class="nav-link hover:text-cyan-400 transition-colors py-2">Collaborate</a>
+                </nav>
+
+                <!-- CTA + Mobile Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openEnquiryModal('General Framework Enquiry')"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                        <span>Partner / Enquire</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+
+                    <button id="mobile-menu-btn"
+                        class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none"
+                        aria-label="Toggle Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="index.html"
+                class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Home</a>
+            <a href="programmes.html"
+                class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">34
+                Disciplinary Streams</a>
+            <a href="interdisciplinary.html"
+                class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Interdisciplinary
+                Programmes</a>
+            <a href="centres.html"
+                class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Centres of
+                Excellence (CoEs)</a>
+            <a href="roadmap.html"
+                class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Delivery
+                Levels & Launch Strategy</a>
+            <a href="contact.html"
+                class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Partner &
+                Contact</a>
+        </div>
+    </header>
+
+</body>
+
+</html>
